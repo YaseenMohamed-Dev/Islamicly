@@ -1,0 +1,88 @@
+{
+  "name": "Islamicly",
+  "short_name": "Islamicly",
+  "slogan": "Stay Connected. Powered by Deen Buddy.",
+  "description": "Experience the Future of Faith with Islamicly. Elevate your daily worship with Islamicly, the most comprehensive Islamic companion app designed for the modern Muslim. Whether you're at home, commuting, or traveling, Islamicly brings the beauty of the Deen to your fingertips—and your smart speakers. Meet Deen Buddy™ – Your AI Spiritual Companion Have a question about a Fiqh matter, need a boost of motivation, or want to learn the context of a Surah? Deen Buddy is your built-in AI assistant, ready to provide grounded, insightful guidance 24/7. Key Features: Smart Athan & Prayer Times: Precise timings with beautiful, customizable notifications. The Holy Quran: Read and listen with world-renowned reciters in stunning high-fidelity. Industry-First Audio Casting: Seamlessly cast Quran, Dhikr, or the 99 Names to your smart TV or home speakers. Daily Devotionals: Interactive Tasbih, morning/evening Adhkar, and deep dives into the 99 Names of Allah. Precision Qibla: An intuitive, augmented reality-ready compass to find your direction anywhere in the world. Why Islamicly? Unlike standard utility apps, Islamicly is designed to be an immersive experience. It’s not just about tracking time; it’s about enriching your connection to Allah through technology that feels natural, helpful, and beautiful.",
+  "start_url": "/",
+  "scope": "/",
+  "orientation": "any",
+  "theme_color": "#1e1e1e",
+  "background_color": "#4f674a",
+  "display": "standalone",
+  "categories": [
+    "education",
+    "lifestyle",
+    "religion",
+    "islam",
+    "adhan",
+    "99 names of allah",
+    "quran",
+    "prayer times"
+  ],
+  "icons": [
+    {
+      "src": "/icon/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continue Reading",
+      "short_name": "Continue",
+      "description": "Jump back into your last read verse",
+      "url": "/?action=continue",
+      "icons": [
+        {
+          "src": "/icon/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Prayer Times",
+      "short_name": "Prayers",
+      "description": "View daily salah times",
+      "url": "/?action=prayers",
+      "icons": [
+        {
+          "src": "/icon/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Search Quran",
+      "short_name": "Search",
+      "description": "Search for verses or topics",
+      "url": "/?action=search",
+      "icons": [
+        {
+          "src": "/icon/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

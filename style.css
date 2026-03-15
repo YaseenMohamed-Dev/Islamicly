@@ -1,0 +1,6248 @@
+:root {
+    --bg-color: #212121;
+    --text-color: #d8d8d8;
+    --header-bg: #212121;
+    --card-bg: linear-gradient(135deg, #2c2c2c 0%, #1e1e1e 100%);
+    --card-bg-hover: #383838;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-color: #1a73e8;
+    --sidebar-bg: #2c2c2c;
+    --glass-bg: rgba(44, 62, 80, 0.85);
+    --input-bg: rgba(56, 56, 56, 0.8);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme {
+    --bg-color: #f5f5f5;
+    --text-color: #212121;
+    --header-bg: #e0e0e0;
+    --card-bg: #ffffff;
+    --card-bg-hover: #f1f3f4;
+    --border-color: #e0e0e0;
+    --accent-color: #1a73e8;
+    --sidebar-bg: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --input-bg: rgba(255, 255, 255, 0.5);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.sepia-light-theme {
+    --bg-color: #f4e8d1;
+    --text-color: #5b4636;
+    --header-bg: #e9dec9;
+    --card-bg: #e9dec9;
+    --card-bg-hover: #d3c4a4;
+    --border-color: #d3c4a4;
+    --accent-color: #8c7b6c;
+    --sidebar-bg: #f0e6d6;
+    --glass-bg: rgba(244, 232, 209, 0.95);
+    --input-bg: rgba(233, 222, 201, 0.8);
+    --shadow: 0 4px 12px rgba(91, 70, 54, 0.1);
+}
+
+body.sepia-dark-theme {
+    --bg-color: #2a241c;
+    --text-color: #d1c5b4;
+    --header-bg: #3e3529;
+    --card-bg: #4a4032;
+    --card-bg-hover: #635442;
+    --border-color: #635442;
+    --accent-color: #c8a98f;
+    --sidebar-bg: #332b21;
+    --glass-bg: rgba(62, 53, 41, 0.95);
+    --input-bg: rgba(74, 64, 50, 0.8);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.high-contrast-theme {
+    --bg-color: #000;
+    --text-color: #fff;
+    --header-bg: #000;
+    --card-bg: #000;
+    --card-bg-hover: #111;
+    --border-color: #fff;
+    --accent-color: #00ff00;
+    --sidebar-bg: #000;
+    --glass-bg: #000;
+    --input-bg: #000;
+    --shadow: none;
+}
+
+body {
+    overscroll-behavior-y: contain;
+}
+
+#loading-skeleton {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: opacity 0.5s ease, visibility 0.5s;
+    overflow: hidden;
+}
+
+.skeleton-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.skeleton-header-left {
+    display: flex;
+    gap: 15px;
+}
+
+.skeleton-bar-sm {
+    width: 120px;
+    height: 12px;
+    background: var(--card-bg);
+    border-radius: 6px;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-circle {
+    width: 40px;
+    height: 40px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+.skeleton-hero {
+    width: 100%;
+    height: 180px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-content-row {
+    display: flex;
+    gap: 20px;
+}
+
+.skeleton-block {
+    flex: 1;
+    height: 120px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.skeleton-bar-md {
+    width: 80%;
+    height: 10px;
+    background: var(--card-bg);
+    border-radius: 5px;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-bar-lg {
+    width: 100%;
+    height: 10px;
+    background: var(--card-bg);
+    border-radius: 5px;
+    animation: skeleton-pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes skeleton-pulse {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+#open-settings-btn,
+.header {
+    background: var(--header-bg);
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+    cursor: pointer
+}
+
+.header {
+    z-index: 1100 !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-chat-view.active,
+.mobile-settings-view.active,
+.mobile-search-view.active,
+.mobile-salah-view.active,
+.mobile-qibla-view.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.mobile-chat-view,
+.mobile-settings-view,
+.mobile-search-view,
+.mobile-salah-view,
+.mobile-qibla-view {
+    position: fixed;
+    top: 80px !important;
+    left: 0;
+    right: 0;
+    bottom: 70px !important;
+    height: calc(100% - 150px) !important;
+    z-index: 1050 !important;
+    background: var(--glass-bg);
+    color: var(--text-color);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-top: 15px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.mobile-search-view {
+    display: none;
+    padding: 15px;
+    animation: slideUpView 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+#reciter-container {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px !important;
+    padding: 0 10px;
+}
+
+.juz-surah-cards,
+.surah-buttons-container {
+    grid-template-columns: repeat(2, 1fr) !important;
+}
+
+#open-settings-btn.hidden {
+    visibility: hidden
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: toast-in 0.3s ease forwards, toast-out 0.3s ease 2.7s forwards;
+    opacity: 0;
+}
+
+.toast.success {
+    background: rgba(40, 167, 69, 0.9);
+}
+
+.toast.error {
+    background: rgba(220, 53, 69, 0.9);
+}
+
+.toast.info {
+    background: rgba(0, 123, 255, 0.9);
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-out {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+body {
+    color: #d8d8d8;
+    font-family: sfpro, sfarabic;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+    transition: background-color .3s, color .3s;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior-y: contain;
+}
+
+body.dark-theme {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-theme .audio-player-container,
+body.dark-theme .header,
+body.dark-theme .player-settings-popup,
+body.dark-theme .search-container input[type=text],
+body.dark-theme .search-lang-selector select,
+body.dark-theme .bottom-nav {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .bottom-nav-item {
+    color: #b0b0b0;
+}
+
+body.dark-theme .bottom-nav-item.active {
+    color: #1a73e8;
+}
+
+body.dark-theme .surah-card,
+body.dark-theme .ayah-container-full-surah,
+body.dark-theme .prayer-times-section,
+body.dark-theme .chat-card {
+    background-color: #1e1e1e;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+body.dark-theme .surah-card:hover,
+body.dark-theme .ayah-container-full-surah:hover {
+    background-color: #2a2a2a;
+}
+
+body.dark-theme .ayah-block,
+body.dark-theme .surah-card-name,
+body.dark-theme .juz-header {
+    color: #ffffff;
+}
+
+body.dark-theme p,
+body.dark-theme .surah-card-info,
+body.dark-theme .ayah-block .translation,
+body.dark-theme .surah-info {
+    color: #b0b0b0;
+}
+
+body.light-theme {
+    background-color: #f5f5f5;
+    color: #888888
+}
+
+body.light-theme .audio-player-container,
+body.light-theme .header,
+body.light-theme .player-settings-popup {
+    background: #e0e0e0;
+    color: #212121;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .1)
+}
+
+body.light-theme #font-preview-text,
+body.light-theme .ayah-block,
+body.light-theme .header h1,
+body.light-theme .header-btn,
+body.light-theme .info-link,
+body.light-theme .juz-header,
+body.light-theme .player-settings-back-btn,
+body.light-theme .settings-toggle-btn i,
+body.light-theme .surah-card-name,
+body.light-theme .surah-card-name-icon,
+body.light-theme .surah-list-tabs button.active {
+    color: #212121
+}
+
+
+/* Ensure the Player/Settings view is hidden on initial load */
+#surah-display {
+    display: none;
+}
+
+/* If you have a specific class that toggles the 'Menu' view */
+.menu-active #surah-display {
+    display: block;
+}
+
+body.light-theme .ayah-view-container,
+body.light-theme .content-view-container,
+body.light-theme .search-result-item,
+body.light-theme .search-results,
+body.light-theme .settings-sidebar,
+body.light-theme .sidebar,
+body.light-theme .surah-info {
+    background-color: #fff;
+    color: #212121;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .1)
+}
+
+body.light-theme .ayah-container-full-surah,
+body.light-theme .surah-card,
+body.light-theme .toggle-button {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #212121;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .ayah-container-full-surah:hover,
+body.light-theme .surah-card:hover {
+    background-color: #f1f3f4;
+    transform: translateY(-2px);
+    border-radius: 12px;
+}
+
+body.light-theme .ayah-number,
+body.light-theme .surah-card-number {
+    background-color: #c9c9c9;
+    border-color: #a3a3a3;
+    color: #212121
+}
+
+body.light-theme .search-container .search-icon,
+body.light-theme .search-result-info,
+body.light-theme .settings-sidebar label,
+body.light-theme .sidebar label,
+body.light-theme .sidebar select,
+body.light-theme .surah-card-info,
+body.light-theme .surah-list-tabs button,
+body.light-theme .surah-sort-control button,
+body.light-theme .tafsir-block,
+body.light-theme .translation-block {
+    color: #666
+}
+
+body.light-theme .settings-sidebar select,
+body.light-theme .sidebar select {
+    background-color: #e8e8e8;
+    color: #333;
+    border-color: #ccc
+}
+
+body.light-theme .juz-header,
+body.light-theme .sidebar-header,
+body.light-theme .surah-list-controls {
+    border-bottom-color: #ccc
+}
+
+body.light-theme .search-container input[type=text],
+body.light-theme .search-lang-selector select {
+    background: rgba(255, 255, 255, .5);
+    color: #212121;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .1)
+}
+
+body.light-theme .search-container input[type=text]::placeholder {
+    color: #666
+}
+
+body.light-theme .chat-bubble.bot {
+    background: rgba(26, 115, 232, 0.1);
+    color: #212121;
+    border-color: rgba(26, 115, 232, 0.3);
+}
+
+body.light-theme .chat-quick-btns button {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+body.light-theme .chat-input-area input {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #212121;
+}
+
+body.light-theme .surah-header-premium h2 {
+    color: #212121 !important;
+}
+
+.prayer-times-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+.prayer-time-row {
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+body.light-theme .prayer-time {
+    color: #212121;
+}
+
+body.light-theme .prayer-name {
+    color: #666;
+}
+
+body.light-theme .prayer-header h3 {
+    color: #1a73e8;
+}
+
+body.light-theme .prayer-time-row.active {
+    background: rgba(26, 115, 232, 0.1);
+    border-color: #1a73e8;
+}
+
+body.light-theme #qibla-direction {
+    color: #555 !important;
+}
+
+body.light-theme .search-container input[type=text]:focus {
+    background: rgba(255, 255, 255, .8);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .3), 0 0 10px rgba(0, 0, 0, .2)
+}
+
+#main-play-btn,
+.font-select-buttons button.active,
+body.light-theme #main-play-btn,
+body.light-theme .font-select-buttons button.active,
+body.light-theme .highlight,
+body.light-theme .nav-button,
+body.light-theme .theme-select-buttons button.active,
+body.light-theme .bottom-nav {
+    border-top-color: #e0e0e0;
+}
+
+body.light-theme .bottom-nav-item {
+    color: #444;
+}
+
+body.light-theme .bottom-nav-item.active {
+    color: #1a73e8;
+}
+
+body.sepia-light-theme {
+    background-color: #f4e8d1;
+    color: #5b4636
+}
+
+body.sepia-light-theme .audio-player-container,
+body.sepia-light-theme .header,
+body.sepia-light-theme .player-settings-popup {
+    background-color: #e9dec9;
+    color: #5b4636;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .1)
+}
+
+body.sepia-light-theme .ayah-block,
+body.sepia-light-theme .header h1,
+body.sepia-light-theme .header-btn,
+body.sepia-light-theme .info-link,
+body.sepia-light-theme .juz-header,
+body.sepia-light-theme .player-settings-back-btn,
+body.sepia-light-theme .settings-sidebar label,
+body.sepia-light-theme .settings-toggle-btn i,
+body.sepia-light-theme .sidebar label,
+body.sepia-light-theme .surah-card-name,
+body.sepia-light-theme .surah-card-name-icon,
+body.sepia-light-theme .surah-list-tabs button.active {
+    color: #5b4636
+}
+
+body.sepia-light-theme .burger-menu-btn .burger-line {
+    background-color: #5b4636
+}
+
+body.sepia-light-theme .ayah-view-container,
+body.sepia-light-theme .content-view-container,
+body.sepia-light-theme .search-result-item,
+body.sepia-light-theme .search-results,
+body.sepia-light-theme .settings-sidebar,
+body.sepia-light-theme .sidebar,
+body.sepia-light-theme .surah-info {
+    background-color: #f0e6d6;
+    color: #5b4636;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .1)
+}
+
+body.sepia-light-theme .ayah-container-full-surah,
+body.sepia-light-theme .font-select-buttons button,
+body.sepia-light-theme .search-lang-selector select,
+body.sepia-light-theme .sidebar select,
+body.sepia-light-theme .surah-card,
+body.sepia-light-theme .theme-select-buttons button,
+body.sepia-light-theme .toggle-button {
+    background-color: #e9dec9;
+    color: #5b4636;
+    border-color: #d3c4a4
+}
+
+body.sepia-light-theme .ayah-container-full-surah:hover,
+body.sepia-light-theme .progress-bar-container,
+body.sepia-light-theme .surah-card:hover,
+body.sepia-light-theme .volume-container input[type=range] {
+    background-color: #d3c4a4;
+    border-radius: 12px;
+}
+
+body.sepia-light-theme .ayah-number,
+body.sepia-light-theme .surah-card-number {
+    background-color: #d3c4a4;
+    border-color: #a39484;
+    color: #5b4636
+}
+
+body.sepia-light-theme .sidebar-header,
+body.sepia-light-theme .surah-list-controls {
+    border-bottom-color: #d3c4a4
+}
+
+body.sepia-light-theme .surah-card-info,
+body.sepia-light-theme .surah-list-tabs button,
+body.sepia-light-theme .surah-sort-control button {
+    color: #8c7b6c
+}
+
+body.sepia-light-theme .font-select-buttons button.active,
+body.sepia-light-theme .player-controls button,
+body.sepia-light-theme .player-controls-collapsed button,
+body.sepia-light-theme .progress-bar,
+body.sepia-light-theme .theme-select-buttons button.active,
+body.sepia-light-theme .volume-container input[type=range]::-webkit-slider-thumb {
+    background-color: #8c7b6c;
+    color: #f4e8d1
+}
+
+body.sepia-light-theme .player-settings-btn {
+    background-color: transparent;
+    color: #5b4636
+}
+
+body.sepia-light-theme .player-controls button#play-pause-btn-audio {
+    background-color: #c8a98f
+}
+
+body.sepia-light-theme .info-link:hover {
+    background-color: #e9dec9
+}
+
+body.sepia-light-theme .chat-bubble.bot {
+    background: rgba(140, 123, 108, 0.15);
+    color: #5b4636;
+    border-color: rgba(140, 123, 108, 0.3);
+}
+
+body.sepia-light-theme .chat-quick-btns button {
+    background: rgba(91, 70, 54, 0.08);
+    border: 1px solid rgba(91, 70, 54, 0.15);
+    color: #5b4636;
+}
+
+body.sepia-light-theme .chat-input-area input {
+    background: rgba(91, 70, 54, 0.1);
+    border-color: rgba(91, 70, 54, 0.2);
+    color: #5b4636;
+}
+
+body.sepia-light-theme .surah-header-premium h2,
+body.sepia-light-theme .bottom-nav {
+    background-color: #e9dec9;
+    border-top-color: #d3c4a4;
+}
+
+body.sepia-light-theme .bottom-nav-item {
+    color: #8c7b6c;
+}
+
+body.sepia-light-theme .bottom-nav-item.active {
+    color: #5b4636;
+}
+
+body.sepia-dark-theme {
+    background-color: #2a241c;
+    color: #d1c5b4
+}
+
+body.sepia-dark-theme .audio-player-container,
+body.sepia-dark-theme .header,
+body.sepia-dark-theme .player-settings-popup,
+body.sepia-dark-theme .bottom-nav {
+    background-color: #3e3529;
+    color: #d1c5b4;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .3);
+    border-top-color: #4a4032;
+}
+
+body.sepia-dark-theme .bottom-nav-item {
+    color: #a39484;
+}
+
+body.sepia-dark-theme .bottom-nav-item.active {
+    color: #d1c5b4;
+}
+
+
+.mobile-settings-view {
+    display: none;
+    padding: 15px;
+    animation: slideUpView 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 24px 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    width: calc(100% - 20px) !important;
+    max-width: 470px;
+    z-index: 1050;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* Hide scrollbar for cleaner look on mobile */
+}
+
+.mobile-settings-view::-webkit-scrollbar {
+    display: none;
+}
+
+.compact-mode .inline-note-container {
+    display: none !important;
+}
+
+/* --- COMPACT / MUSHAF MODE --- */
+.compact-mode {
+    text-align: justify;
+    direction: rtl;
+    padding: 20px;
+}
+
+.compact-mode .ayah-container-full-surah {
+    display: inline !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    line-height: 2.2 !important;
+}
+
+/* 1. Force the internal flex wrappers to act as continuous inline text */
+.compact-mode .ayah-container-full-surah>div:first-child,
+.compact-mode .ayah-container-full-surah>div:first-child>div:first-child {
+    display: inline !important;
+}
+
+/* 2. Hide the action buttons (Favorite/Copy) entirely */
+.compact-mode .ayah-container-full-surah>div:first-child>div:nth-child(2) {
+    display: none !important;
+}
+
+/* 3. Hide the inline notes input entirely */
+.compact-mode .ayah-container-full-surah>div:nth-child(2) {
+    display: none !important;
+}
+
+/* 4. Format the text and numbers for a seamless flow */
+.compact-mode .ayah-block {
+    display: inline !important;
+    line-height: inherit !important;
+}
+
+/* --- HOVER EFFECT FOR MUSHAF MODE --- */
+
+/* Targets the Arabic text blocks only when Compact/Disable Tafsir mode is ON */
+.compact-mode .ayah-block {
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 4px;
+    padding: 0 2px;
+}
+
+.compact-mode .ayah-block:hover {
+    color: #a855f7 !important;
+    /* Beautiful Purple Color */
+}
+
+.compact-mode .ayah-number {
+    display: inline-flex !important;
+    margin: 0 6px !important;
+    vertical-align: middle;
+    transform: scale(0.85);
+    /* Slightly shrinks the verse circles so they fit the paragraph flow perfectly */
+}
+
+.compact-mode .copy-btn {
+    display: none !important;
+}
+
+#mobile-salah-view {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+/* Light Mode Visibility Fixes */
+body.light-theme {
+    color: #212121 !important;
+}
+
+body.light-theme .surah-card {
+    color: #212121 !important;
+}
+
+body.light-theme .surah-card-name {
+    color: #212121 !important;
+}
+
+body.light-theme #logo-calligraphy {
+    color: #212121 !important;
+}
+
+/* Optimized Surah Card Hover */
+.surah-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .settings-sidebar {
+        display: block !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .mobile-settings-view {
+        display: none !important;
+    }
+}
+
+body.sepia-dark-theme .ayah-block,
+body.sepia-dark-theme .header h1,
+body.sepia-dark-theme .header-btn,
+body.sepia-dark-theme .info-link,
+body.sepia-dark-theme .juz-header,
+body.sepia-dark-theme .settings-sidebar label,
+body.sepia-dark-theme .settings-toggle-btn i,
+body.sepia-dark-theme .sidebar label,
+body.sepia-dark-theme .surah-card-name,
+body.sepia-dark-theme .surah-card-name-icon,
+body.sepia-dark-theme .surah-list-tabs button.active {
+    color: #d1c5b4
+}
+
+body.sepia-dark-theme .burger-menu-btn .burger-line {
+    background-color: #d1c5b4
+}
+
+body.sepia-dark-theme .ayah-view-container,
+body.sepia-dark-theme .content-view-container,
+body.sepia-dark-theme .search-result-item,
+body.sepia-dark-theme .search-results,
+body.sepia-dark-theme .settings-sidebar,
+body.sepia-dark-theme .sidebar,
+body.sepia-dark-theme .surah-info {
+    background-color: #332b21;
+    color: #d1c5b4;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .3)
+}
+
+body.sepia-dark-theme .ayah-container-full-surah,
+body.sepia-dark-theme .font-select-buttons button,
+body.sepia-dark-theme .search-lang-selector select,
+body.sepia-dark-theme .sidebar select,
+body.sepia-dark-theme .surah-card,
+body.sepia-dark-theme .theme-select-buttons button,
+body.sepia-dark-theme .toggle-button {
+    background-color: #4a4032;
+    color: #d1c5b4;
+    border-color: #635442
+}
+
+body.sepia-dark-theme .ayah-container-full-surah:hover,
+body.sepia-dark-theme .progress-bar-container,
+body.sepia-dark-theme .surah-card:hover,
+body.sepia-dark-theme .volume-container input[type=range] {
+    background-color: #635442
+}
+
+body.sepia-dark-theme .ayah-number,
+body.sepia-dark-theme .surah-card-number {
+    background-color: #635442;
+    border-color: #8c7b6c;
+    color: #d1c5b4
+}
+
+body.sepia-dark-theme .sidebar-header,
+body.sepia-dark-theme .surah-list-controls {
+    border-bottom-color: #635442
+}
+
+body.sepia-dark-theme .surah-card-info,
+body.sepia-dark-theme .surah-list-tabs button,
+body.sepia-dark-theme .surah-sort-control button {
+    color: #a39484
+}
+
+body.sepia-dark-theme .font-select-buttons button.active,
+body.sepia-dark-theme .player-controls button,
+body.sepia-dark-theme .player-controls-collapsed button,
+body.sepia-dark-theme .progress-bar,
+body.sepia-dark-theme .theme-select-buttons button.active,
+body.sepia-dark-theme .volume-container input[type=range]::-webkit-slider-thumb {
+    background-color: #c8a98f;
+    color: #3e3529
+}
+
+body.sepia-dark-theme .player-settings-btn {
+    background-color: transparent;
+    color: #d1c5b4
+}
+
+body.sepia-dark-theme .player-controls button#play-pause-btn-audio {
+    background-color: #a39484
+}
+
+body.sepia-dark-theme .info-link:hover {
+    background-color: #4a4032
+}
+
+body.light-theme .player-settings-back-btn,
+body.sepia-light-theme .player-settings-back-btn {
+    background: 0 0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .2s, color .2s
+}
+
+body.light-theme .player-settings-back-btn:hover {
+    background-color: #212121;
+    color: #fff
+}
+
+body.sepia-light-theme .player-settings-back-btn:hover {
+    background-color: #5b4636;
+    color: #f4e8d1
+}
+
+/* 1. Wrapper for positioning and overflow control */
+/* 1. OPT-IN for customizable select (required in some browsers) */
+/* This enables the new customizable behavior */
+.custom-select-options {
+    /* Remove default browser styling for the closed select box */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    /* The new property to enable option customization (Chrome/Edge only for now) */
+    @supports (appearance: base-select) {
+
+        &,
+        &::picker(select) {
+            appearance: base-select;
+        }
+    }
+
+    /* Basic styling for the select box itself (not the options list) */
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* 2. Styling the entire dropdown list/picker box */
+/* ::picker(select) targets the container that holds all the options when open */
+.custom-select-options::picker(select) {
+    background-color: #f8f8f8;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    /* You may need more properties like padding or shadow here */
+}
+
+/* 3. Styling the individual <option> elements */
+/* ::list-item targets the individual option rows */
+.custom-select-options option::list-item,
+.custom-select-options ::list-item {
+    /* Fallback for the options inside the picker (if not using ::list-item) */
+    padding: 10px 15px;
+    background-color: #fff;
+    color: #333;
+    margin-bottom: 2px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 4. Styling the SELECTED option (in the dropdown list) */
+/* The :checked pseudo-class targets the currently selected option in the list */
+.custom-select-options :checked {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* 5. Styling the checkmark that usually appears on the selected option */
+/* Use this to hide the default checkmark and use custom styling */
+.custom-select-options ::checkmark {
+    display: none;
+}
+
+/* Design the scrollbar thumb to match the active theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2c2c2c;
+    border-radius: 10px;
+}
+
+body.dark-theme::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    /* Gold */
+}
+
+body.sepia-light-theme::-webkit-scrollbar-thumb {
+    background: #8c7b6c;
+    /* Wood Brown */
+}
+
+body.sepia-dark-theme::-webkit-scrollbar-thumb {
+    background: #c8a98f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Styles the corner where horizontal and vertical scrollbars meet */
+::-webkit-scrollbar-corner {
+    background: #ccc;
+}
+
+@font-face {
+    font-family: kitab;
+    font-display: swap;
+    src: local("kitab"), url("/fonts/kitab.woff2") format("woff2"),
+        url("/fonts/Kitab-Regular.ttf") format("truetype")
+}
+
+@font-face {
+    font-family: Uthmani;
+    font-display: swap;
+    src: url('/fonts/uthmanifont.ttf') format('truetype');
+    src: url('/fonts/uthmanifont.woff2') format('woff2')
+}
+
+@font-face {
+    font-family: sfPro;
+    font-display: swap;
+    src: url('/fonts/sfpro.ttf') format('truetype');
+    src: url('/fonts/sfpro.woff2') format('woff2')
+}
+
+@font-face {
+    font-family: sfArabic;
+    font-display: swap;
+    src: url('/fonts/sfarabic.ttf') format('truetype');
+    src: url('/fonts/sfarabic.woff2') format('woff2')
+}
+
+body[dir=rtl] {
+    font-family: sfArabic, sfPro, sans-serif
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #212121;
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header.header-hidden {
+    transform: translateY(-100%);
+}
+
+.header:active {
+    transform: scale(.99)
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+.logo-calligraphy {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d4af37 0%, #f9f295 50%, #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: var(--shadow);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-color);
+}
+
+body.light-theme .logo-calligraphy,
+body.sepia-light-theme .logo-calligraphy {
+    -webkit-text-fill-color: var(--text-color);
+    background: none;
+}
+
+.logo-calligraphy i {
+    font-size: 26px;
+    color: #d4af37;
+}
+
+.headtitle {
+    margin: 0;
+    font-size: 18px;
+    font-family: sfpro, sfarabic;
+    font-weight: 400;
+    color: #a3a3a3;
+    display: block;
+}
+
+.burger-menu-btn,
+.header-btn {
+    background: 0 0;
+    border: none;
+    color: #2e2e2e;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform .3s
+}
+
+.burger-menu-btn.open .burger-line:first-child {
+    transform: translateY(8px) rotate(45deg)
+}
+
+.burger-menu-btn.open .burger-line:nth-child(2) {
+    opacity: 0
+}
+
+.burger-menu-btn.open .burger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg)
+}
+
+.burger-menu-btn .burger-line {
+    width: 30px;
+    height: 3px;
+    background-color: #d8d8d8;
+    margin: 5px 0;
+    transition: .4s;
+    border-radius: 2px
+}
+
+#open-settings-btn:hover,
+.ayah-container-full-surah:hover,
+.info-link:hover,
+.player-settings-item:hover,
+.search-result-item:hover {
+    background-color: var(--card-bg-hover)
+}
+
+.settings-toggle-btn {
+    position: relative;
+    width: 30px;
+    height: 30px
+}
+
+.settings-toggle-btn i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity .3s, transform .3s;
+    font-size: 22px
+}
+
+.settings-toggle-btn .close-icon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-90deg)
+}
+
+.settings-toggle-btn.open .open-icon {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(90deg)
+}
+
+.settings-toggle-btn.open .close-icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0)
+}
+
+.controls-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 900px;
+    margin: 10px auto;
+    padding: 0 20px;
+    direction: rtl
+}
+
+.hide {
+    display: none !important
+}
+
+#open-settings-btn {
+    background-color: #2c2c2c;
+    border: 1px solid #4a4a4a;
+    color: #a3a3a3;
+    font-size: 20px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    direction: ltr;
+    transition: background-color .3s, border-color .3s, box-shadow .3s, transform .2s
+}
+
+#open-settings-btn:hover {
+    border-color: #666;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+    transform: translateY(-2px)
+}
+
+.main-container {
+    padding-top: 100px;
+    padding-bottom: 90px;
+    /* Clear mobile navigation */
+    max-width: 900px;
+    margin: auto;
+    min-height: 100vh;
+}
+
+.settings-sidebar,
+.sidebar {
+    position: fixed;
+    top: 0;
+    width: 340px;
+    height: 100%;
+    background-color: #2c2c2c;
+    transition: transform .4s cubic-bezier(.785, .135, .15, .86);
+    padding: 20px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column
+}
+
+.sidebar {
+    left: 0;
+    border-left: 1px solid #444;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 8px rgba(0, 0, 0, .5)
+}
+
+.settings-sidebar.open,
+.sidebar.open {
+    transform: translateX(0)
+}
+
+.settings-sidebar {
+    right: 0;
+    border-right: 1px solid #444;
+    transform: translateX(100%);
+    box-shadow: -4px 0 8px rgba(0, 0, 0, .5)
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #444;
+    direction: rtl
+}
+
+.sidebar-content,
+.sidebar-item {
+    flex-direction: column;
+    display: flex
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 18px;
+    text-align: center
+}
+
+#close-info-btn,
+#close-settings-btn,
+#close-sidebar-btn {
+    background: 0 0;
+    border: none;
+    color: #d8d8d8;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1
+}
+
+.sidebar-content {
+    gap: 0;
+    text-align: right;
+    flex-grow: 1;
+    overflow-y: auto
+}
+
+.settings-sidebar label,
+.sidebar label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #d8d8d8;
+    font-weight: 700
+}
+
+.settings-sidebar select,
+.sidebar select,
+.custom-select-options {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 16px;
+    text-align: right;
+    direction: rtl;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.settings-sidebar select:focus,
+.sidebar select:focus,
+.custom-select-options:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background-color: rgba(64, 64, 64, 0.9);
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.2);
+}
+
+.info-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0
+}
+
+.audio-player-container.collapsed .audio-player-header {
+    margin-bottom: 0;
+    flex-grow: 1
+}
+
+.audio-player-container.collapsed .player-header-controls,
+.player-header-controls {
+    display: flex;
+    align-items: center
+}
+
+#surah-audio,
+.audio-player-container.collapsed .player-controls,
+.audio-player-container.collapsed .player-header-controls #close-player-btn,
+.audio-player-container.collapsed .player-header-controls #player-settings-btn,
+.audio-player-container.collapsed .progress-bar-container,
+.audio-player-container.collapsed .time-labels,
+.audio-player-container.collapsed .volume-container {
+    display: none;
+}
+
+.info-link {
+    color: #d8d8d8;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    transition: background-color .3s;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+.ayah-block,
+.ayah-block.bismillah:hover,
+.surah-list-tabs button.active {
+    color: #e5e5e5
+}
+
+.info-link i {
+    font-size: 20px;
+    width: 25px;
+    text-align: center
+}
+
+.info-links hr {
+    border: 0;
+    border-top: 1px solid #444;
+    margin: 8px 0
+}
+
+#clickable-ayahs-container,
+.search-results,
+.surah-info {
+    background-color: #242424;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .3)
+}
+
+#audio-controls {
+    margin-top: 30px;
+    text-align: center
+}
+
+.search-results,
+.surah-info {
+    padding: 40px;
+    text-align: right;
+    line-height: 2.5;
+    margin: 50px auto
+}
+
+#full-surah-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center
+}
+
+
+#clickable-ayahs-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 30px
+}
+
+.ayah-container-full-surah {
+    cursor: pointer;
+    transition: background-color .2s;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #2c2c2c;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+    min-width: 250px;
+    flex: 1 1 auto
+}
+
+
+.ayah-block {
+    font-size: 38px;
+    display: inline;
+    font-family: kitab, serif;
+    line-height: 1.8;
+}
+
+.tafsir-block,
+.translation-block {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #a3a3a3;
+    line-height: 1.8;
+    display: block
+}
+
+
+.ayah-block:hover {
+    color: #1a73e8
+}
+
+.ayah-block.bismillah {
+    display: block;
+    font-size: 44px;
+    text-align: center;
+    margin-bottom: 20px;
+    cursor: default
+}
+
+.ayah-number::after,
+.ayah-number::before {
+    content: "﴾";
+    font-size: 27px;
+    color: #8c8c8c;
+    z-index: -1;
+    position: absolute;
+    top: 50%
+}
+
+.translation-block {
+    margin-bottom: 20px;
+    border-right: 2px solid #555;
+    padding-right: 10px;
+    direction: ltr;
+    text-align: left
+}
+
+.tafsir-block {
+    border-left: 2px solid #555;
+    padding-left: 10px;
+    direction: rtl;
+    text-align: right
+}
+
+.ayah-number {
+    font-family: kitab, serif;
+    font-size: 32px;
+    background-color: #3d3d3d;
+    border: 2px solid #a3a3a3;
+    color: #d8d8d8;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin: 0 15px;
+    vertical-align: middle;
+    z-index: 10
+}
+
+.ayah-number::before {
+    transform: translateY(-50%);
+    left: 0
+}
+
+.ayah-number::after {
+    transform: translateY(-50%) scaleX(-1);
+    right: 0
+}
+
+.play-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px
+}
+
+.play-button {
+    background-color: #1a73e8;
+    color: #070707;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
+    transition: transform .2s, background-color .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    direction: rtl
+}
+
+.player-controls button,
+.player-controls-collapsed button {
+    border: none;
+    color: #fff;
+    display: flex;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+    transition: transform .2s, background-color .3s;
+    cursor: pointer
+}
+
+.play-button:hover,
+.search-container #search-button:hover {
+    background-color: #1562c5;
+    transform: scale(1.05)
+}
+
+.play-button.playing,
+.player-controls button {
+    background-color: #49baa5
+}
+
+.audio-player-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(44, 62, 80, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    color: #ecf0f1;
+    padding: 15px 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    direction: ltr;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s;
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.audio-player-container.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.audio-player-container.collapsed {
+    max-height: 60px;
+    overflow: hidden;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    transition: max-height .3s ease-in-out
+}
+
+.audio-player-container.collapsed .player-controls-collapsed {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.audio-player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px
+}
+
+.audio-player-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    flex-grow: 1;
+    direction: rtl;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px
+}
+
+.player-controls-collapsed {
+    display: none;
+    margin-right: auto
+}
+
+.player-controls button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 24px;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.player-controls button:hover,
+.player-controls-collapsed button:hover {
+    transform: scale(1.1)
+}
+
+.player-controls button#play-pause-btn-audio {
+    background-color: #e74c3c
+}
+
+.player-controls-collapsed button {
+    background-color: #49baa5;
+    font-size: 16px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center
+}
+
+.surah-list-controls,
+.time-labels {
+    display: flex;
+    justify-content: space-between
+}
+
+.header-btn,
+.player-settings-btn {
+    background: 0 0;
+    border: none;
+    color: #333333;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px;
+    transition: color .3s
+}
+
+.progress-bar,
+.progress-bar-container,
+.volume-container input[type=range] {
+    border-radius: 4px;
+    transition: background-color .3s
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #34495e;
+    cursor: pointer
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #e74c3c;
+    width: 0%
+}
+
+#back-to-surah-btn,
+.search-container #search-button,
+.surah-card {
+    transition: background-color .3s, transform .2s
+}
+
+.time-labels {
+    width: 100%;
+    font-size: 12px;
+    margin-top: 5px;
+    color: var(--text-color);
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%
+}
+
+.volume-container input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 8px;
+    background: #34495e;
+    outline: 0
+}
+
+.volume-container input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #e74c3c;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color .3s
+}
+
+.surah-list-tabs button,
+.surah-sort-control button {
+    background: 0 0;
+    border: none;
+    color: #a3a3a3;
+    cursor: pointer
+}
+
+.surah-list-controls {
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 20px
+}
+
+.juz-container,
+.surah-buttons-container {
+    margin: 20px auto;
+    padding: 0 20px;
+    max-width: 900px
+}
+
+.surah-list-tabs button {
+    font-size: 16px;
+    padding: 10px 15px;
+    position: relative;
+    transition: color .3s
+}
+
+.search-container input[type=text],
+.search-lang-selector select {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+    height: 50px;
+    outline: 0;
+    transition: .3s
+}
+
+.surah-list-tabs button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #1a73e8
+}
+
+.surah-sort-control button {
+    font-size: 14px
+}
+
+.juz-header h3,
+.player-settings-actions button i {
+    font-size: 22px
+}
+
+.surah-buttons-container {
+    display: grid;
+    gap: 15px
+}
+
+.juz-map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    font-family: sfarabic;
+}
+
+.juz-map-item {
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #383838;
+    border: 1px solid #4a4a4a;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 50% !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.juz-map-item:hover {
+    background-color: #1a73e8;
+    border-color: #4285f4;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(26, 115, 232, 0.5);
+}
+
+.juz-map-item.active {
+    background-color: #1a73e8;
+    border-color: #4285f4;
+}
+
+.juz-section {
+    margin-top: 30px;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 20px;
+    padding: 5px 10px;
+    font-size: 14px;
+    color: #a3a3a3;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+    content: "/";
+    margin-left: 10px;
+    color: #555;
+}
+
+.breadcrumbs li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.breadcrumbs li:not(:last-child)::after {
+    content: '>';
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.breadcrumbs a {
+    color: #1a73e8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumbs a:hover {
+    color: #4285f4;
+    text-decoration: underline;
+}
+
+.breadcrumbs li:last-child {
+    color: #d8d8d8;
+    font-weight: bold;
+}
+
+.juz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #4a4a4a;
+    color: #e5e5e5
+}
+
+.juz-header h3 {
+    margin: 0
+}
+
+.juz-surah-cards {
+    display: grid;
+    gap: 15px
+}
+
+.surah-card-container {
+    perspective: 1000px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.surah-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    will-change: transform;
+}
+
+.surah-card:hover {
+    transform: rotateY(180deg);
+    background-color: var(--card-bg-hover) !important;
+}
+
+.surah-card-front,
+.surah-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.surah-card-front {
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-family: sfarabic, sfpro;
+}
+
+.surah-card-back {
+    background-color: #1a73e8;
+    color: white;
+    transform: rotateY(180deg);
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.surah-card-back h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.surah-card-back p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.surah-card-number {
+    background-color: #3d3d3d;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #d8d8d8;
+    flex-shrink: 0
+}
+
+.surah-fav-btn {
+    display: none;
+    /* Hidden on desktop */
+    position: absolute;
+    top: -3px;
+    right: 0px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #ff4081;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.surah-fav-btn:active {
+    transform: scale(1.2);
+}
+
+.surah-card-details {
+    flex-grow: 1;
+    margin: 0 15px;
+    text-align: right
+}
+
+.surah-card-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e5e5e5;
+    margin: 0 0 5px
+}
+
+.surah-card-info {
+    font-size: 14px;
+    color: #a3a3a3;
+    margin: 0
+}
+
+.surah-card-name-icon {
+    font-family: Uthmani, kitab, serif;
+    font-size: 28px;
+    color: silver
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    max-width: 600px;
+    margin: 0 15px;
+    gap: 10px;
+    direction: rtl
+}
+
+.search-bar-wrapper {
+    position: relative;
+    flex-grow: 1
+}
+
+.ayah-container-full-surah.highlight,
+.ayah-highlight {
+    border: 2px solid #1a73e8;
+    box-shadow: 0 0 10px rgba(26, 115, 232, 0.5);
+    background-color: rgba(26, 115, 232, 0.1);
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+    border-radius: 12px;
+}
+
+/* Premium Surah Header & Meta Pill */
+.surah-header-premium {
+    background: linear-gradient(180deg, rgba(26, 115, 232, 0.05) 0%, transparent 100%);
+    padding: 30px 20px;
+    border-radius: 24px;
+    margin-bottom: 5px;
+}
+
+.surah-meta-pill {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Player Control Refinements */
+#play-pause-btn-audio {
+    background: #1a73e8 !important;
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 28px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-controls button {
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.player-controls button:hover {
+    background-color: #1a73e8 !important;
+    transform: scale(1.1) translateY(-2px);
+}
+
+.progress-bar-container {
+    background: rgba(255, 255, 255, 0.1) !important;
+    height: 6px !important;
+    border-radius: 10px !important;
+    margin: 15px 0 5px 0 !important;
+}
+
+.progress-bar {
+    background: #1a73e8 !important;
+    border-radius: 10px !important;
+}
+
+/* High Contrast Theme Overrides */
+body.high-contrast-theme {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+body.high-contrast-theme .surah-card,
+body.high-contrast-theme .ayah-container-full-surah,
+body.high-contrast-theme .player-container {
+    background-color: #000 !important;
+    border: 2px solid #fff !important;
+    color: #fff !important;
+}
+
+body.high-contrast-theme a {
+    color: #00ff00 !important;
+    text-decoration: underline !important;
+}
+
+.search-container input[type=text] {
+    width: 100%;
+    padding: 8px 45px 8px 15px;
+    border: none;
+    border-radius: 9999px;
+    background: rgba(43, 43, 43, .5);
+    backdrop-filter: blur(8px);
+    color: #d8d8d8;
+    font-size: 15px;
+    direction: rtl;
+    text-align: right;
+    height: 40px
+}
+
+.toggle-button.active,
+input:checked+.slider {
+    background-color: #1a73e8
+}
+
+.search-container input[type=text]::placeholder {
+    color: #a3a3a3;
+    opacity: .7
+}
+
+.search-container input[type=text]:focus {
+    background: rgba(43, 43, 43, .8);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .3), 0 0 10px rgba(255, 255, 255, .5)
+}
+
+.search-container .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #a3a3a3;
+    font-size: 18px;
+    pointer-events: none
+}
+
+.search-container #search-button,
+.search-container #voice-search-btn {
+    color: #fff;
+    border: none;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+    transition: background-color .3s, transform .2s;
+    flex-shrink: 0
+}
+
+.search-container #search-button {
+    background-color: #1a73e8
+}
+
+.search-container #voice-search-btn {
+    background-color: #c8366b
+}
+
+.search-container #voice-search-btn:hover {
+    background-color: #b32a5b;
+    transform: scale(1.05)
+}
+
+.search-container #voice-search-btn.recording {
+    background-color: #ff4d4d;
+    animation: pulse 1.5s infinite
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(255, 77, 77, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+    }
+}
+
+.search-lang-selector select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: rgba(43, 43, 43, .5);
+    border: none;
+    border-radius: 9999px;
+    color: #d8d8d8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 10px;
+    height: 40px
+}
+
+.search-results-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 0 20px
+}
+
+.search-results-container p {
+    text-align: center;
+    color: #a3a3a3
+}
+
+.search-result-item {
+    background-color: #2c2c2c;
+    border: 1px solid #4a4a4a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: background-color .2s;
+    cursor: pointer
+}
+
+.search-result-ayah {
+    font-size: 28px;
+    font-family: kitab, serif;
+    color: #e5e5e5;
+    line-height: 1.8
+}
+
+.search-result-info {
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-top: 10px
+}
+
+.highlight {
+    background-color: #49baa5;
+    color: #000;
+    padding: 2px 4px;
+    border-radius: 4px
+}
+
+.single-ayah-tafsir-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+    align-items: flex-start
+}
+
+.ayah-view-container,
+.content-view-container {
+    background-color: #242424;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+    flex: 1;
+    width: 100%;
+    direction: rtl
+}
+
+.ayah-view-container h3,
+.content-view-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #a3a3a3;
+    text-align: center
+}
+
+.content-text {
+    line-height: 1.8;
+    font-size: 18px
+}
+
+#back-to-surah-btn,
+.toggle-button {
+    background-color: #383838;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer
+}
+
+.content-view-container.ltr-content .content-text {
+    direction: ltr;
+    text-align: left
+}
+
+.content-view-container.rtl-content .content-text {
+    direction: rtl;
+    text-align: right
+}
+
+.toggle-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px
+}
+
+.toggle-button {
+    color: #d8d8d8;
+    border: 1px solid #555;
+    border-radius: 8px;
+    transition: background-color .2s, border-color .2s
+}
+
+.slider,
+.slider:before {
+    transition: .4s;
+    position: absolute
+}
+
+.toggle-button.active {
+    border-color: #1a73e8;
+    color: #fff
+}
+
+/* Player Controls Reordering */
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    direction: ltr !important;
+    /* Force Left-to-Right for button order */
+}
+
+#forward-btn {
+    order: 1;
+}
+
+#skip-forward-btn {
+    order: 2;
+}
+
+#play-pause-btn-audio {
+    order: 3;
+}
+
+#skip-backward-btn {
+    order: 4;
+}
+
+#backward-btn {
+    order: 5;
+}
+
+/* Custom Tool Button Styles */
+#tasbih-reset-btn,
+#mushaf-go-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#tasbih-reset-btn:hover,
+#mushaf-go-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.salah-tabs-container {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--hover-bg);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.salah-tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.salah-tab-btn.active {
+    background: var(--card-bg);
+    color: var(--accent-color);
+    box-shadow: var(--shadow);
+}
+
+.ayah-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px
+}
+
+#back-to-surah-btn {
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    display: block;
+    width: fit-content
+}
+
+#back-to-surah-btn:hover {
+    background-color: #4a4a4a;
+    transform: translateY(-2px)
+}
+
+.player-settings-row .switch,
+.sidebar-item-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.player-settings-row .switch {
+    flex-grow: 0
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0
+}
+
+.slider {
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #555
+}
+
+.slider:before {
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #fff
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 1px #1a73e8
+}
+
+.slider.round {
+    border-radius: 28px
+}
+
+.slider.round:before {
+    border-radius: 50%
+}
+
+.font-select-buttons {
+    display: flex;
+    background-color: #383838;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #555
+}
+
+.font-select-buttons button {
+    flex-grow: 1;
+    background-color: transparent;
+    border: none;
+    color: #d8d8d8;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color .3s
+}
+
+.font-select-buttons button:not(:last-child) {
+    border-left: 1px solid #555
+}
+
+.font-size-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #383838;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 10px 15px
+}
+
+.font-size-controls button {
+    background: 0 0;
+    border: none;
+    color: #d8d8d8;
+    font-size: 24px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: background-color .2s
+}
+
+.font-size-controls button:hover,
+.nav-button.disabled:hover {
+    background-color: #555
+}
+
+.font-size-display {
+    font-size: 18px;
+    color: #d8d8d8;
+    min-width: 30px;
+    text-align: center
+}
+
+.font-preview-container {
+    background-color: #383838;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 10px;
+    text-align: center
+}
+
+#font-preview-text {
+    color: #d8d8d8;
+    margin: 0;
+    line-height: 1.6;
+    font-family: kitab
+}
+
+.player-settings-popup {
+    position: fixed;
+    bottom: 75px;
+    right: 20px;
+    width: 300px;
+    background-color: #2c2c2c;
+    border-radius: 10px;
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, .5);
+    z-index: 101;
+    color: #d8d8d8;
+    overflow: hidden;
+    transition: transform .3s ease-out, opacity .3s ease-out;
+    transform: translateY(20px) scale(.95);
+    opacity: 0;
+    pointer-events: none
+}
+
+.player-settings-popup:not(.hide) {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto
+}
+
+.audio-player-container.collapsed~.player-settings-popup {
+    bottom: 75px
+}
+
+.audio-player-container:not(.collapsed)~.player-settings-popup {
+    bottom: 180px
+}
+
+.player-settings-view {
+    padding: 15px
+}
+
+.player-settings-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 700
+}
+
+.player-settings-back-btn {
+    background: 0 0;
+    border: none;
+    color: #d8d8d8;
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer
+}
+
+.player-settings-item,
+.player-settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background-color .2s;
+    border-radius: 6px
+}
+
+.player-settings-item-label {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.player-settings-item i {
+    width: 20px;
+    text-align: center
+}
+
+.player-settings-item .fa-chevron-right,
+body.light-theme .toast-close,
+body.sepia-light-theme .toast-close {
+    color: #2c2c2c
+}
+
+.player-settings-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px
+}
+
+.player-settings-actions button {
+    flex-grow: 1;
+    background-color: #383838;
+    border: 1px solid #555;
+    color: #d8d8d8;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px
+}
+
+.player-settings-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%
+}
+
+.player-settings-slider-container input[type=range] {
+    flex-grow: 1;
+    margin: 0
+}
+
+/* Skeleton Screen Loader */
+@keyframes skeleton-loading {
+    0% {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    100% {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+}
+
+@keyframes skeleton-loading-light {
+    0% {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    100% {
+        background-color: rgba(0, 0, 0, 0.15);
+    }
+}
+
+.skeleton {
+    animation: skeleton-loading 1s linear infinite alternate;
+    border-radius: 12px;
+}
+
+body.light-theme .skeleton {
+    animation-name: skeleton-loading-light;
+}
+
+.skeleton-card {
+    height: 120px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.skeleton-text {
+    height: 20px;
+    width: 80%;
+    margin: 10px 0;
+}
+
+.skeleton-circle {
+    height: 40px;
+    width: 40px;
+    border-radius: 50% !important;
+}
+
+.player-settings-row label:not(.switch),
+.toast-content {
+    flex-grow: 1
+}
+
+@media (max-width:768px) {
+    .header {
+        padding: 10px 15px
+    }
+
+    .ayah-number::after,
+    .ayah-number::before,
+    .header h1,
+    .search-result-ayah,
+    .settings-toggle-btn i {
+        font-size: 20px
+    }
+
+    .burger-menu-btn .burger-line {
+        width: 25px;
+        margin: 4px 0
+    }
+
+    .settings-toggle-btn {
+        width: 25px;
+        height: 25px
+    }
+
+    .search-container {
+        gap: 10px
+    }
+
+    .search-container #search-button,
+    .search-container #voice-search-btn,
+    .search-container input[type=text],
+    .search-lang-selector select {
+        height: 45px
+    }
+
+    .search-container #search-button,
+    .search-container #voice-search-btn {
+        width: 45px
+    }
+
+    .settings-sidebar,
+    .sidebar {
+        width: 85%;
+        max-height: 100vh;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .controls-container {
+        padding: 0 10px;
+        flex-direction: column-reverse
+    }
+
+    #open-settings-btn,
+    .play-button {
+        width: 100%
+    }
+
+    #full-surah-container,
+    .single-ayah-tafsir-container {
+        flex-direction: column;
+        padding: 0 10px
+    }
+
+    .search-results,
+    .surah-info {
+        padding: 20px;
+        margin: 20px auto
+    }
+
+    .ayah-view-container,
+    .content-view-container {
+        margin-bottom: 15px;
+        padding: 20px
+    }
+
+    .ayah-view-container {
+        order: 1
+    }
+
+    .content-view-container {
+        order: 2
+    }
+
+    #ayah-list-container {
+        flex-direction: column
+    }
+
+    .ayah-block {
+        font-size: 26px
+    }
+
+    .ayah-number {
+        font-size: 22px;
+        width: 40px;
+        height: 40px;
+        margin: 0 8px
+    }
+
+    .surah-card {
+        padding: 12px
+    }
+
+    .surah-card-details {
+        margin: 0 12px
+    }
+
+    .surah-card-name {
+        font-size: 16px
+    }
+
+    .surah-card-name-icon {
+        font-size: 24px
+    }
+
+    .surah-card-info {
+        font-size: 12px
+    }
+
+    .content-text,
+    .tafsir-block,
+    .translation-block {
+        font-size: 14px
+    }
+
+    .juz-container,
+    .surah-buttons-container {
+        padding: 0 10px
+    }
+}
+
+.player-settings-row {
+    cursor: default
+}
+
+.player-settings-row:hover {
+    background-color: transparent !important
+}
+
+input:checked+.slider:before {
+    -webkit-transform: translateX(22px);
+    -ms-transform: translateX(22px);
+    transform: translateX(22px)
+}
+
+.share-button {
+    background-color: #28a745 !important;
+    color: #fff !important;
+    font-weight: 700
+}
+
+.share-button:hover {
+    background-color: #218838 !important
+}
+
+.surah-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 30px;
+    padding-bottom: 20px
+}
+
+.toast,
+.toast-icon {
+    align-items: center;
+    display: flex
+}
+
+.nav-button {
+    background-color: #c8366b;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    text-align: center;
+    width: 120px;
+    height: 48px;
+    line-height: 28px;
+    transition: background-color .3s, opacity .3s
+}
+
+.nav-button:hover {
+    background-color: #b32a5b
+}
+
+.nav-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    transition: border-color .3s
+}
+
+.nav-button.prev::before {
+    left: -24px;
+    border-width: 24px 24px 24px 0;
+    border-color: transparent #c8366b transparent transparent
+}
+
+.nav-button.next::before {
+    right: -24px;
+    border-width: 24px 0 24px 24px;
+    border-color: transparent transparent transparent #c8366b
+}
+
+.nav-button.disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: .6
+}
+
+.nav-button.prev.disabled::before {
+    border-color: transparent #555 transparent transparent
+}
+
+.nav-button.next.disabled::before {
+    border-color: transparent transparent transparent #555
+}
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    gap: 15px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: opacity .3s, transform .3s, visibility .3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    min-width: 300px;
+    max-width: 90%
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible
+}
+
+.toast-icon {
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0
+}
+
+.toast-title {
+    font-weight: 700;
+    margin: 0
+}
+
+#offline-status-bar p,
+.toast-message {
+    margin: 0;
+    font-size: 14px
+}
+
+.toast-close {
+    background: 0 0;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0 5px;
+    line-height: 1;
+    opacity: .7
+}
+
+.toast-close:hover {
+    opacity: 1
+}
+
+body.light-theme .toast,
+body.sepia-light-theme .toast {
+    background-color: #fff;
+    color: #212121;
+    border: 1px solid #e0e0e0
+}
+
+body.dark-theme .toast,
+body.light-theme .toast-icon,
+body.sepia-dark-theme .toast,
+body.sepia-light-theme .toast-icon {
+    background-color: #4caf50;
+    color: #fff
+}
+
+body.dark-theme .toast-icon,
+body.sepia-dark-theme .toast-icon {
+    background-color: #fff;
+    color: #4caf50
+}
+
+body.dark-theme .toast-close,
+body.sepia-dark-theme .toast-close {
+    color: #f0f0f0
+}
+
+#offline-status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, .5);
+    display: none;
+    align-items: center;
+    gap: 15px;
+    z-index: 2000
+}
+
+#offline-status-bar.show {
+    display: flex
+}
+
+#offline-close-btn {
+    background: 0 0;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer
+}
+
+body.sepia-light-theme .search-container input[type=text] {
+    background: rgba(240, 230, 214, .5);
+    color: #5b4636;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .1)
+}
+
+body.sepia-light-theme .search-container input[type=text]::placeholder {
+    color: #8c7b6c
+}
+
+body.sepia-light-theme .search-container input[type=text]:focus {
+    background: rgba(240, 230, 214, .8);
+    box-shadow: 0 0 0 2px rgba(91, 70, 54, .3), 0 0 10px rgba(91, 70, 54, .2)
+}
+
+body.sepia-light-theme .search-container .search-icon {
+    color: #8c7b6c
+}
+
+body.light-theme .nav-button.prev::before {
+    border-color: transparent #1a73e8 transparent transparent
+}
+
+body.light-theme .nav-button.next::before {
+    border-color: transparent transparent transparent #1a73e8
+}
+
+body.sepia-light-theme #main-play-btn,
+body.sepia-light-theme .nav-button {
+    background-color: #8c7b6c;
+    color: #f4e8d1
+}
+
+body.sepia-light-theme .nav-button.prev::before {
+    border-color: transparent #8c7b6c transparent transparent
+}
+
+body.sepia-light-theme .nav-button.next::before {
+    border-color: transparent transparent transparent #8c7b6c
+}
+
+body.sepia-dark-theme #main-play-btn,
+body.sepia-dark-theme .nav-button {
+    background-color: #c8a98f;
+    color: #3e3529
+}
+
+body.sepia-dark-theme .nav-button.prev::before {
+    border-color: transparent #c8a98f transparent transparent
+}
+
+body.sepia-dark-theme .nav-button.next::before {
+    border-color: transparent transparent transparent #c8a98f
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: #d4af37;
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.back-to-top.show {
+    display: flex;
+}
+
+.back-to-top:hover {
+    transform: scale(1.1);
+    background: #f9f295;
+}
+
+.jump-to-ayah-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+    padding: 15px 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    width: fit-content;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.jump-to-ayah-container span {
+    font-weight: 700;
+    color: #d4af37;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.jump-to-ayah-container input {
+    width: 120px;
+    padding: 8px 12px;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    background: #000;
+    color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.jump-to-ayah-container input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    transform: scale(1.05);
+}
+
+.copy-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d4af37;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-inline: 5px;
+    backdrop-filter: blur(5px);
+}
+
+.copy-btn:hover {
+    background: #d4af37;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+}
+
+/* Theme-specific Overrides for Inputs & Buttons */
+body.light-theme .jump-to-ayah-container {
+    background: rgba(26, 115, 232, 0.05);
+    border-color: rgba(26, 115, 232, 0.2);
+}
+
+body.light-theme .jump-to-ayah-container span {
+    color: #1a73e8;
+}
+
+body.light-theme .jump-to-ayah-container input {
+    background: #fff;
+    color: #000;
+    border-color: #1a73e8;
+}
+
+body.light-theme .copy-btn {
+    background: #f8f9fa;
+    border-color: #dee2e6;
+    color: #1a73e8;
+}
+
+body.sepia-light-theme .jump-to-ayah-container {
+    background: rgba(140, 123, 108, 0.1);
+    border-color: rgba(140, 123, 108, 0.3);
+}
+
+body.sepia-light-theme .jump-to-ayah-container span {
+    color: #5b4636;
+}
+
+body.sepia-light-theme .jump-to-ayah-container input {
+    background: #fdf6e3;
+    color: #5b4636;
+    border-color: #8c7b6c;
+}
+
+body.sepia-light-theme .copy-btn {
+    background: #eee8d5;
+    border-color: #d5c4a1;
+    color: #5b4636;
+}
+
+body.sepia-dark-theme .jump-to-ayah-container {
+    background: rgba(200, 169, 143, 0.1);
+    border-color: rgba(200, 169, 143, 0.3);
+}
+
+body.sepia-dark-theme .jump-to-ayah-container span {
+    color: #c8a98f;
+}
+
+body.sepia-dark-theme .jump-to-ayah-container input {
+    background: #211e1a;
+    color: #c8a98f;
+    border-color: #c8a98f;
+}
+
+/* Premium Surah Header Refinement & Jump Pill */
+.surah-header-premium h2 {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.jump-to-ayah-container {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    /* Slightly more visible */
+    padding: 6px 16px;
+    border-radius: 24px;
+    margin-left: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.jump-to-ayah-container:focus-within {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #1a73e8;
+    box-shadow: 0 0 15px rgba(26, 115, 232, 0.3);
+}
+
+/* Ayah Card Fixes */
+.ayah-container-full-surah {
+    position: relative;
+    padding: 25px 30px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.ayah-container-full-surah:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-2px);
+}
+
+.ayah-container-full-surah .copy-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    background: rgba(26, 115, 232, 0.1);
+    border: 1px solid rgba(26, 115, 232, 0.2);
+    color: #1a73e8;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ayah-container-full-surah:hover .copy-btn {
+    opacity: 1;
+}
+
+/* Prayer Times - Hidden on desktop, shown only on mobile */
+#prayer-times-container {
+    display: none;
+}
+
+/* Prayer Times Home Card Refinement */
+.prayer-times-section {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 24px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 600px;
+    /* Centered card */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.prayer-times-section:hover {
+    transform: translateY(-5px);
+    border-color: rgba(26, 115, 232, 0.3);
+}
+
+.prayer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prayer-header h3 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #1a73e8;
+    margin: 0;
+    font-weight: 800;
+}
+
+.prayer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.prayer-time-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.prayer-time-row.active {
+    background: rgba(26, 115, 232, 0.15);
+    border-color: #1a73e8;
+    box-shadow: 0 0 15px rgba(26, 115, 232, 0.2);
+}
+
+.prayer-name {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #a3a3a3;
+    margin-bottom: 5px;
+}
+
+.prayer-time {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.prayer-time-row.active .prayer-name {
+    color: #1a73e8;
+}
+
+.adhan-player-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding: 14px;
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.adhan-player-link i {
+    font-size: 18px;
+}
+
+/* Responsive Mobile Overrides */
+/* ========================================
+       BOTTOM NAVIGATION BAR
+    ======================================== */
+.bottom-nav {
+    display: none;
+}
+
+/* PWA Install Banner */
+.pwa-install-banner {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 16px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 90%;
+    width: max-content;
+    animation: slideUpBanner 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pwa-install-banner.show {
+    display: flex;
+}
+
+.pwa-install-banner button {
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pwa-install-banner .dismiss-btn {
+    background: transparent;
+    font-size: 20px;
+    padding: 4px 8px;
+}
+
+@keyframes slideUpBanner {
+    from {
+        transform: translateX(-50%) translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+       MOBILE-FIRST RESPONSIVE OVERRIDES
+    ======================================== */
+@media (max-width: 768px) {
+
+    /* --- Header --- */
+    .header {
+        height: 56px;
+        padding: 0 12px;
+    }
+
+    .logo-calligraphy {
+        font-size: 20px;
+    }
+
+    .logo-calligraphy i {
+        font-size: 22px;
+    }
+
+
+    .header-right {
+        gap: 8px;
+    }
+
+    .header-btn,
+    .burger-menu-btn {
+        font-size: 20px;
+    }
+
+    /* --- Main Container --- */
+    .main-container {
+        padding-top: 66px;
+        padding-bottom: 76px;
+    }
+
+    /* --- Search Bar --- */
+    .search-container {
+        flex: 1;
+        margin: 0 8px;
+    }
+
+    .search-container input[type=text] {
+        font-size: 14px;
+        padding: 8px 12px 8px 32px;
+    }
+
+    .search-container .search-icon {
+        font-size: 14px;
+        left: 10px;
+        color: var(--text-color);
+    }
+
+    #voice-search-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    #search-button {
+        display: none;
+    }
+
+    .search-lang-selector select {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    /* --- Surah Cards --- */
+    .surah-buttons-container,
+    .juz-surah-cards {
+        grid-template-columns: repeat(1, 1fr) !important;
+        gap: 10px !important;
+        padding: 0 10px;
+    }
+
+    .surah-card-container {
+        height: 80px;
+        margin-bottom: 8px;
+    }
+
+    .surah-card-front,
+    .surah-card-back {
+        padding: 10px 14px;
+        border-radius: 14px;
+    }
+
+    .surah-card-name {
+        font-size: 16px;
+    }
+
+    .surah-card-info {
+        font-size: 11px;
+    }
+
+    .surah-card-number {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .surah-card-name-icon {
+        font-size: 20px;
+    }
+
+    .surah-fav-btn {
+        display: block !important;
+    }
+
+    .surah-fav-btn {
+        display: block !important;
+        /* Visible on mobile */
+    }
+
+    .surah-fav-btn {
+        display: block;
+        /* Visible on mobile */
+    }
+
+    /* --- Surah List Controls --- */
+    .surah-list-controls {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .surah-list-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .surah-list-tabs button {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    /* --- Surah Header & Ayahs --- */
+    .surah-header-premium h2 {
+        font-size: 1.8rem;
+    }
+
+    .surah-meta-pill {
+        flex-direction: column;
+        background: transparent !important;
+    }
+
+    .jump-to-ayah-container {
+        margin-left: 0 !important;
+        margin-top: 10px;
+        width: 100%;
+        max-width: 220px;
+        justify-content: center;
+    }
+
+    .ayah-container-full-surah {
+        padding: 16px 12px !important;
+    }
+
+    .ayah-block {
+        font-size: 24px !important;
+        line-height: 1.8 !important;
+        text-align: right;
+        display: block;
+    }
+
+    .ayah-block.bismillah {
+        font-size: 30px;
+    }
+
+    .ayah-number {
+        margin: 10px 0 0 auto !important;
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 16px !important;
+    }
+
+    .ayah-container-full-surah .copy-btn {
+        opacity: 0.6;
+        bottom: 12px;
+        top: auto;
+        left: 12px;
+    }
+
+    /* --- Sidebars --- */
+    .sidebar,
+    .settings-sidebar {
+        width: 85vw;
+        max-width: 320px;
+    }
+
+    /* --- Controls Container --- */
+    .controls-container {
+        gap: 6px;
+        padding: 0 10px;
+    }
+
+    #open-settings-btn {
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    .play-button {
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    /* Bottom padding so go-to-top button doesn't cover last items */
+    .surah-buttons-container,
+    #reciter-container,
+    #favorites-container,
+    #juz-container,
+    .juz-container {
+        padding-bottom: 100px !important;
+        /* Increased gap for go-to-top button */
+    }
+
+    /* 2-column reciter grid on mobile */
+    #reciter-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* --- Surah Content --- */
+    .surah-info,
+    .search-results {
+        padding: 20px 14px;
+        margin: 20px 10px;
+        line-height: 2;
+    }
+
+
+    #clickable-ayahs-container {
+        padding: 16px 12px;
+        gap: 10px;
+    }
+
+    #full-surah-container {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .translation-block,
+    .tafsir-block {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* --- Prayer Times (mobile-only) --- */
+    #prayer-times-container {
+        display: none !important;
+    }
+
+    .prayer-times-section {
+        max-width: 100% !important;
+        margin: 10px 10px !important;
+        padding: 20px 14px !important;
+    }
+
+    /* --- Audio Player --- */
+    .audio-player-container {
+        bottom: 43px !important;
+        width: 95%;
+        padding: 10px 16px;
+        border-radius: 18px;
+    }
+
+    .audio-player-container.show {
+        bottom: 98px !important;
+        width: 95%;
+        padding: 10px 16px;
+        border-radius: 18px;
+    }
+
+    .audio-player-container.collapsed {
+        padding: 8px 14px;
+    }
+
+    .player-title {
+        font-size: 13px;
+    }
+
+    /* --- Back to Top --- */
+    #back-to-top {
+        bottom: 80px;
+    }
+
+    /* --- Breadcrumbs --- */
+    .breadcrumbs {
+        padding: 4px 12px;
+        font-size: 12px;
+    }
+
+    /* --- Bottom Nav (shown only on mobile) --- */
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        max-width: 480px;
+        height: 68px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--border-color);
+        border-radius: 34px;
+        z-index: 1001;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        height: 100%;
+        font-size: 10px;
+        font-weight: 500;
+        gap: 3px;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font-family: inherit;
+    }
+
+    .bottom-nav-item i {
+        font-size: 20px;
+        transition: transform 0.2s ease;
+    }
+
+    .bottom-nav-item.active {
+        color: #1a73e8;
+    }
+
+    .bottom-nav-item.active i {
+        transform: scale(1.15);
+    }
+
+    .bottom-nav-item:active {
+        opacity: 0.7;
+    }
+
+    /* Removed redundant theme-specific Bottom Nav overrides as they are now handled by var(--glass-bg) */
+
+    .surah-card:hover {
+        transform: none;
+    }
+
+    /* PWA install banner adjust */
+    .pwa-install-banner {
+        bottom: 100px;
+    }
+
+    /* --- Hide header search bar + settings icon on mobile --- */
+    .search-container {
+        display: none !important;
+    }
+
+    #header-settings-btn {
+        display: none !important;
+    }
+
+    /* Fix Settings Popup Position on Mobile */
+    .player-settings-popup {
+        bottom: 85px !important;
+        right: 15px !important;
+        transform-origin: bottom right !important;
+        max-width: calc(100vw - 30px);
+    }
+
+    /* --- Inline Mobile Search View --- */
+    .mobile-search-view {
+        display: none;
+        padding: 15px;
+        animation: slideUpView 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-search-view.active {
+        display: block;
+    }
+
+    .mobile-search-card {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 24px 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-search-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+        text-align: center;
+    }
+
+    .mobile-search-card p {
+        font-size: 13px;
+        color: #a3a3a3;
+        text-align: center;
+        margin: 0 0 20px 0;
+    }
+
+    .mobile-search-input-wrap {
+        position: relative;
+        margin-bottom: 14px;
+    }
+
+    .mobile-search-input-wrap i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-color);
+        font-size: 16px;
+        opacity: 0.6;
+    }
+
+    .mobile-search-input {
+        width: 100%;
+        padding: 14px 14px 14px 42px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        color: #e5e5e5;
+        font-size: 16px;
+        font-family: inherit;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-search-input:focus {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.15);
+    }
+
+    .mobile-search-input::placeholder {
+        color: #777;
+    }
+
+    .mobile-search-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .mobile-search-actions button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .mobile-search-btn {
+        background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        color: white;
+    }
+
+    .mobile-voice-btn {
+        background: var(--input-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .mobile-search-lang {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        justify-content: center;
+    }
+
+    .mobile-search-lang button {
+        padding: 6px 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ccc;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .mobile-search-lang button.active {
+        background: #1a73e8;
+        color: white;
+        border-color: #1a73e8;
+    }
+
+    /* --- Inline Mobile Settings View --- */
+    .mobile-settings-view {
+        display: none;
+        padding: 15px;
+        animation: slideUpView 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 24px 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        width: 470px;
+
+    }
+
+    .mobile-settings-view.active {
+        display: block;
+    }
+
+    .mobile-settings-card {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 24px 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-settings-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 20px 0;
+        text-align: center;
+    }
+
+    .mobile-settings-group {
+        margin-bottom: 18px;
+    }
+
+    .mobile-settings-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #a3a3a3;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .mobile-settings-group select {
+        width: 100%;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        color: #e5e5e5;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-settings-group select:focus {
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    }
+
+    .mobile-settings-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .mobile-settings-chips button {
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ccc;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .mobile-settings-chips button.active {
+        background: #1a73e8;
+        color: white;
+        border-color: #1a73e8;
+    }
+
+    .mobile-settings-divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 18px 0;
+    }
+
+    /* Light Theme - Glassmorphism */
+    body.light-theme .mobile-search-card,
+    body.light-theme .mobile-settings-card {
+        background: rgba(255, 255, 255, 0.7);
+        border-color: rgba(0, 0, 0, 0.08);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light-theme .mobile-search-input {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #212121;
+    }
+
+    body.light-theme .mobile-settings-group select {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #212121;
+    }
+
+    body.light-theme .mobile-settings-chips button {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #555;
+    }
+
+    body.light-theme .mobile-search-lang button {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #555;
+    }
+
+    @keyframes slideUpView {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* --- Quran Buddy Chatbot --- */
+    .mobile-chat-view {
+        display: none;
+        padding: 15px;
+        animation: slideUpView 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-chat-view.active {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 130px);
+    }
+
+    .chat-card {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    .chat-header {
+        text-align: center;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .chat-header p {
+        margin: 4px 0 0;
+        font-size: 11px;
+        color: #2c2c2c;
+    }
+
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        scroll-behavior: smooth;
+    }
+
+    .chat-bubble {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 18px;
+        font-size: 14px;
+        line-height: 1.5;
+        word-wrap: break-word;
+        animation: fadeInBubble 0.3s ease;
+    }
+
+    .chat-bubble.bot {
+        align-self: flex-start;
+        background: rgba(26, 115, 232, 0.15);
+        border: 1px solid rgba(26, 115, 232, 0.2);
+        border-bottom-left-radius: 4px;
+        color: #e0e0e0;
+    }
+
+    .chat-bubble.user {
+        align-self: flex-end;
+        background: #1a73e8;
+        color: white;
+        border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble.bot .bubble-label {
+        font-size: 10px;
+        color: #1a73e8;
+        font-weight: 700;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .chat-typing {
+        display: flex;
+        gap: 4px;
+        padding: 10px 14px;
+        align-self: flex-start;
+    }
+
+    .chat-typing span {
+        width: 8px;
+        height: 8px;
+        background: #1a73e8;
+        border-radius: 50%;
+        animation: typingDot 1.4s infinite;
+    }
+
+    .chat-typing span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .chat-typing span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes typingDot {
+
+        0%,
+        60%,
+        100% {
+            opacity: 0.3;
+            transform: scale(0.8);
+        }
+
+        30% {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    }
+
+    @keyframes fadeInBubble {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .chat-input-area {
+        display: flex;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-input-area input {
+        flex: 1;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        color: #e5e5e5;
+        font-size: 14px;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .chat-input-area input:focus {
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    }
+
+    .chat-input-area button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        background: #1a73e8;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .chat-quick-btns {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 8px 0 4px;
+    }
+
+    .chat-quick-btns button {
+        padding: 6px 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ccc;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    body.light-theme .chat-card {
+        background: rgba(255, 255, 255, 0.7);
+        border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    body.light-theme .chat-bubble.bot {
+        background: rgba(26, 115, 232, 0.1);
+        color: #333;
+    }
+
+    body.light-theme .chat-input-area input {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #212121;
+    }
+}
+
+/* Continue Reading Bar Animation */
+@keyframes slideUpIn {
+    from {
+        transform: translateX(-50%) translateY(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Ayah Highlight Animation */
+.ayah-highlight {
+    animation: highlightPulse 2s ease;
+}
+
+@keyframes highlightPulse {
+
+    0%,
+    100% {
+        background: transparent;
+    }
+
+    50% {
+        background: rgba(26, 115, 232, 0.15);
+    }
+}
+
+#mobile-salah-view,
+#mobile-settings-view {
+    width: 100% !important;
+    max-width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding: 20px 15px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden;
+}
+
+.mobile-settings-view {
+    width: 100% !important;
+    border-radius: 0 !important;
+    /* Full width fits mobile better */
+}
+
+/* Salah & Qibla Base Layouts */
+.mobile-salah-view h3,
+.mobile-qibla-view h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.prayer-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.salah-prayer-item {
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.salah-prayer-item.active {
+    background: rgba(26, 115, 232, 0.2);
+    border-color: #1a73e8;
+    box-shadow: 0 0 15px rgba(26, 115, 232, 0.3);
+}
+
+.salah-prayer-name {
+    font-size: 13px;
+    color: #a3a3a3;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.salah-prayer-time {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Theme-specific Overrides for Salah View */
+body.light-theme .mobile-salah-view h3,
+body.light-theme .mobile-qibla-view h3 {
+    color: #212121;
+}
+
+body.light-theme .salah-prayer-item {
+    background: #f8f9fa;
+    border-color: #e0e0e0;
+    color: #212121;
+}
+
+body.light-theme .salah-prayer-name {
+    color: #666;
+}
+
+body.light-theme .salah-prayer-time {
+    color: #212121;
+}
+
+body.sepia-light-theme .salah-prayer-item {
+    background: #e9dec9;
+    border-color: #d3c4a4;
+}
+
+body.sepia-light-theme .salah-prayer-name {
+    color: #8c7b6c;
+}
+
+body.sepia-light-theme .salah-prayer-time {
+    color: #5b4636;
+}
+
+/* Utility Classes for Salah/Qibla */
+.salah-title,
+.qibla-header h3 {
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-size: 20px;
+}
+
+.qibla-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.qibla-header h3 {
+    flex: 1;
+    margin: 0;
+}
+
+.qibla-back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+body.light-theme .qibla-back-btn {
+    color: #212121;
+}
+
+body.sepia-light-theme .qibla-back-btn {
+    color: #5b4636;
+}
+
+.salah-date {
+    text-align: center;
+    font-size: 13px;
+    color: #a3a3a3;
+    margin-bottom: 16px;
+}
+
+.salah-qibla {
+    text-align: center;
+    font-size: 15px;
+    color: #ccc;
+    margin-bottom: 16px;
+}
+
+body.light-theme .salah-qibla {
+    color: #666;
+}
+
+.adhan-player-link-mobile {
+    display: none;
+    margin: 0 auto 16px auto;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #1a73e8, #00bcd4);
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.qibla-btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #1a73e8, #6c63ff);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* NEW HOME DASHBOARD */
+.home-dashboard {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.dashboard-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.my-quran-link {
+    color: #b0bec5;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s;
+}
+
+.my-quran-link i {
+    color: #4dd0e1;
+}
+
+.my-quran-link:hover {
+    color: #fff;
+}
+
+.dashboard-grid {
+    display: flex;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 390px) {
+    .player-controls {
+        scale: 87%;
+
+    }
+}
+
+/* Card Shared Styles */
+.continue-reading-card,
+.side-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.continue-reading-card:hover,
+.side-card:hover {
+    transform: translateY(-2px);
+    background: var(--card-bg-hover);
+    box-shadow: var(--shadow);
+}
+
+/* Continue Card */
+.continue-reading-card {
+    flex: 1.8;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px;
+    min-height: 120px;
+    position: relative;
+}
+
+.continue-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.continue-surah-arabic {
+    font-family: var(--font-arabic, 'Amiri'), serif;
+    font-size: 40px;
+    color: var(--text-color);
+    line-height: 1;
+}
+
+.continue-surah-name {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.continue-card-right {
+    display: flex;
+    align-items: center;
+}
+
+.continue-verse-info {
+    font-size: 13px;
+    color: #b0bec5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Side Cards */
+.dashboard-side-cards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.side-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+    min-height: 54px;
+}
+
+.card-icon {
+    flex-shrink: 0;
+}
+
+.card-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-text h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.card-text p {
+    margin: 0;
+    font-size: 11px;
+    color: #9aa0a6;
+}
+
+.arrow-icon {
+    color: #b0bec5;
+    font-size: 12px;
+}
+
+/* Light Theme Integration */
+body.light-theme .dashboard-title {
+    color: #212121;
+}
+
+body.light-theme .my-quran-link {
+    color: #666;
+}
+
+body.light-theme .continue-reading-card,
+body.light-theme .side-card {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .continue-reading-card:hover,
+body.light-theme .side-card:hover {
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .continue-surah-arabic,
+body.light-theme .continue-surah-name,
+body.light-theme .card-text h4 {
+    color: #212121;
+}
+
+body.light-theme .continue-verse-info,
+body.light-theme .card-text p,
+body.light-theme .arrow-icon {
+    color: #666;
+}
+
+/* Sepia Themes */
+body.sepia-light-theme .dashboard-title {
+    color: #5b4636;
+}
+
+body.sepia-light-theme .continue-reading-card,
+body.sepia-light-theme .side-card {
+    background: #f0e6d6;
+    border: 1px solid #d3c4a4;
+}
+
+body.sepia-light-theme .continue-surah-arabic,
+body.sepia-light-theme .continue-surah-name,
+body.sepia-light-theme .card-text h4 {
+    color: #5b4636;
+}
+
+body.sepia-light-theme .continue-verse-info,
+body.sepia-light-theme .card-text p,
+body.sepia-light-theme .arrow-icon {
+    color: #8c7b6c;
+}
+
+body.sepia-dark-theme .dashboard-title {
+    color: #d1c5b4;
+}
+
+body.sepia-dark-theme .continue-reading-card,
+body.sepia-dark-theme .side-card {
+    background: #3e3529;
+    border-color: #635442;
+}
+
+body.sepia-dark-theme .continue-surah-arabic,
+body.sepia-dark-theme .continue-surah-name,
+body.sepia-dark-theme .card-text h4 {
+    color: var(--text-color);
+}
+
+body.sepia-dark-theme .continue-verse-info,
+body.sepia-dark-theme .card-text p,
+body.sepia-dark-theme .arrow-icon {
+    color: #a3a484;
+}
+
+/* Cleanup redundant theme-specific blocks */
+body.light-theme .surah-card-name,
+body.light-theme #logo-calligraphy,
+body.sepia-light-theme .surah-card-name,
+body.sepia-light-theme #logo-calligraphy {
+    color: var(--text-color) !important;
+}
+
+/* --- Islamic Tools & Adhan Popup --- */
+
+/* Adhan Popup */
+.adhan-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+.adhan-popup.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.adhan-popup-content {
+    text-align: center;
+    color: white;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.adhan-icon {
+    font-size: 80px;
+    color: #ffd700;
+    margin: 30px 0;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+}
+
+#adhan-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#adhan-close-btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.4);
+}
+
+/* Tasbih 3D */
+.tasbih-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 20px;
+}
+
+.tasbih-counter-display {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+#tasbih-count {
+    font-size: 80px;
+    font-weight: 800;
+    color: var(--accent-color);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tasbih-total {
+    font-size: 16px;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+.tasbih-bead-area {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.2), inset -5px -5px 10px rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.mobile-chat-view.active,
+.mobile-settings-view.active,
+.mobile-search-view.active,
+.mobile-salah-view.active,
+.mobile-qibla-view.active {
+    transform: translateY(-20px);
+}
+
+.tasbih-bead {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #4a90e2, #2c3e50);
+    border-radius: 50%;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+}
+
+.tasbih-bead.bead-animate {
+    transform: scale(0.9) translateY(10px);
+}
+
+.tasbih-thread {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    background: #5d4037;
+    left: 50%;
+    transform: translateX(-50%) rotate(31deg);
+    z-index: 2;
+}
+
+/* Dhikr List */
+.dhikr-container {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dhikr-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.dhikr-item:active {
+    transform: scale(0.98);
+}
+
+.dhikr-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dhikr-text {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dhikr-progress {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.dhikr-progress-bar-bg {
+    height: 6px;
+    background: rgba(128, 128, 128, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dhikr-progress-bar {
+    height: 100%;
+    background: var(--accent-color);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* 99 Names Grid */
+.names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.name-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.name-card:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* Islamicly Sub-tabs Visibility */
+.salah-content-view {
+    display: none;
+}
+
+.salah-content-view.active {
+    display: block;
+}
+
+.name-arabic {
+    font-size: 24px;
+    font-family: 'sfarabic';
+    margin-bottom: 8px;
+}
+
+.name-transliteration {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.name-meaning {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Multimedia Buttons in Player */
+.header-btn i.fa-chromecast,
+.header-btn i.fa-apple {
+    font-size: 18px;
+}
+
+#cast-btn {
+    color: #4a90e2;
+}
+
+#airplay-btn {
+    color: #fff;
+}
+
+body.light-theme #airplay-btn {
+    color: #212121;
+}
+
+/* Skeleton for names */
+.skeleton-names {
+    padding: 50px;
+    text-align: center;
+    opacity: 0.5;
+}
+
+
+@media (max-width: 768px) {
+    .surah-fav-btn {
+        display: flex !important;
+        margin-left: 10px !important;
+        padding: 8px !important;
+        background: rgba(255, 64, 129, 0.05) !important;
+        border-radius: 12px !important;
+    }
+}
+
+/* Mushaf Mode Styles */
+.mushaf-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    z-index: 2000;
+    display: none;
+    flex-direction: column;
+}
+
+.mushaf-controls-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid #333;
+}
+
+.mushaf-info-top {
+    color: #fff;
+    font-weight: 600;
+}
+
+.mushaf-page-jump {
+    display: flex;
+    gap: 10px;
+}
+
+#mushaf-page-input {
+    width: 60px;
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.mushaf-pages-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.mushaf-page-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+.mushaf-navigation {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-top: 1px solid #333;
+}
+
+.mushaf-navigation button {
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#mushaf-page-indicator {
+    color: #fff;
+    font-size: 14px;
+}
+
+#mushaf-close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Media Player Reciter Image */
+.player-reciter-img {
+    margin-right: 4px;
+    /* Added 4px gap */
+}
+
+/* 99 Names Modal Styles */
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.name-detail-content {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Moving Islamic Geometric Background */
+.islamic-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -100;
+    overflow: hidden;
+    background: var(--bg-color);
+    pointer-events: none;
+}
+
+.islamic-bg-pattern {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(circle, var(--accent-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.05;
+    animation: movePattern 60s linear infinite;
+}
+
+@keyframes movePattern {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-25%, -25%);
+    }
+}
+
+.islamic-bg-shape {
+    position: absolute;
+    border: 4px solid var(--accent-color);
+    opacity: 0.03;
+    animation: floatAndRotateShape 150s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatAndRotateShape {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(15px, 15px) rotate(90deg);
+    }
+
+    50% {
+        transform: translate(-15px, 25px) rotate(180deg);
+    }
+
+    75% {
+        transform: translate(-25px, -15px) rotate(270deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+    }
+}
+
+
+/* Premium Salah Tabs */
+.salah-tabs-container {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    background: rgba(128, 128, 128, 0.1);
+    border-radius: 14px;
+    margin: 15px 0;
+}
+
+.salah-tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    padding: 12px 5px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.salah-tab-btn.active {
+    background: var(--card-bg);
+    color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Premium Islamicly Tool Buttons */
+.premium-action-btn {
+    background: var(--hover-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.premium-action-btn:hover {
+    background: rgba(128, 128, 128, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.premium-action-btn.danger {
+    background: rgba(255, 68, 68, 0.08);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.2);
+}
+
+.premium-action-btn.danger:hover {
+    background: rgba(255, 68, 68, 0.15);
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.15);
+}
+
+#islamicly-close-btn {
+    background: var(--hover-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+#islamicly-close-btn:hover {
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+    border-color: rgba(255, 68, 68, 0.2);
+    transform: rotate(90deg);
+}
+
+.tasbih-controls {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    justify-content: center;
+}
+
+.dhikr-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+}
+
+.dhikr-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dhikr-item:hover {
+    border-color: var(--accent-color);
+    background: var(--hover-bg);
+    transform: scale(1.02);
+}
+
+/* --- Mushaf Mode Styles --- */
+.mushaf-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mushaf-controls-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mushaf-pages-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px;
+    gap: 10px;
+}
+
+.mushaf-page-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.mushaf-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--header-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.mushaf-info-top {
+    font-weight: 700;
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+.mushaf-page-jump input {
+    width: 60px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin-right: 5px;
+}
+
+.mushaf-page-jump button,
+.mushaf-navigation button,
+#mushaf-close-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.mushaf-navigation button {
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+#mushaf-close-btn {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+/* --- 99 Names Grid Styles --- */
+.names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.name-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.name-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    border-color: var(--accent-color);
+}
+
+.name-arabic {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+    font-family: 'Amiri', serif;
+}
+
+.name-translit {
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.name-meaning {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 5px;
+    line-height: 1.3;
+}
+
+/* --- Search Bar Refinements --- */
+.search-container {
+    background: var(--input-bg);
+    border-radius: 50px !important;
+    border: 1px solid var(--border-color) !important;
+    padding: 5px 15px !important;
+    transition: all 0.3s ease;
+}
+
+.search-container:focus-within {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 15px rgba(26, 115, 232, 0.2) !important;
+}
+
+#search-bar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#voice-search-btn,
+#search-button {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+#voice-search-btn:hover,
+#search-button:hover {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+#voice-search-btn.recording {
+    color: #ff4081;
+    opacity: 1;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* RTL Button Reversal */
+body[dir="rtl"] .player-controls,
+body[dir="rtl"] .mushaf-navigation {
+    flex-direction: row-reverse !important;
+}
+
+/* About Me Modal RTL Adjustments */
+body[dir="rtl"] #about-me-text-body {
+    text-align: right !important;
+}
+
+body[dir="rtl"] .about-me-section h3 {
+    text-align: right !important;
+}
+
+/* Download Dropdown */
+.download-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.download-dropdown-content {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    min-width: 180px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    margin-bottom: 10px;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.download-dropdown-content.show {
+    display: flex;
+}
+
+.download-dropdown-content button {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.download-dropdown-content button:hover {
+    background: var(--hover-bg);
+    color: var(--accent-color);
+}
+
+/* Enhanced Offline UI */
+.offline-status-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.offline-status-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.offline-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 28px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.offline-status-overlay.show .offline-card {
+    transform: translateY(0);
+}
+
+.offline-icon {
+    font-size: 50px;
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+.offline-text h3 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+.offline-text p {
+    margin: 0;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+.offline-dismiss {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.offline-dismiss:hover {
+    opacity: 1;
+}
+
+/* --- UI/UX Premium Overrides --- */
+.player-settings-popup {
+    background-color: var(--card-bg) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, filter 0.4s ease !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.player-settings-popup:not(.hide) {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.player-settings-popup.hide {
+    transform: translateY(30px) scale(0.95) !important;
+    opacity: 0 !important;
+}
+
+/* Fluid Sliders and Buttons */
+input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    background: var(--hover-bg);
+    height: 6px;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    margin-top: -6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+input[type=range]:active::-webkit-slider-thumb {
+    transform: scale(1.3) !important;
+}
+
+.play-button,
+.premium-action-btn,
+.custom-select-options,
+.download-trigger-btn,
+.player-btn {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.play-button:hover,
+.premium-action-btn:hover,
+.download-trigger-btn:hover,
+.player-btn:hover {
+    transform: scale(1.05) !important;
+}
+
+.play-button:active,
+.premium-action-btn:active,
+.download-trigger-btn:active,
+.player-btn:active {
+    transform: scale(0.95) !important;
+}
+
+/* Ayah Mark Button */
+.ayah-mark-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    line-height: 1;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.ayah-mark-btn:hover {
+    opacity: 1;
+    color: var(--accent-color);
+    transform: scale(1.15);
+}
+
+.ayah-mark-btn.active {
+    opacity: 1;
+    color: #ff9800;
+}
+
+/* Position Adjustments */
+.download-dropdown-content {
+    bottom: 100% !important;
+    margin-bottom: 15px !important;
+    animation: fadeInSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: none;
+}
+
+.download-dropdown-content.show {
+    display: flex !important;
+}
+
+
+
+/* --- UI/UX Premium Overrides --- */
+.player-settings-popup {
+    background-color: var(--card-bg) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, filter 0.4s ease !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.player-settings-popup:not(.hide) {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.player-settings-popup.hide {
+    transform: translateY(30px) scale(0.95) !important;
+    opacity: 0 !important;
+}
+
+/* Fluid Sliders and Buttons */
+input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    background: var(--hover-bg);
+    height: 6px;
+    border-radius: 3px;
+    transition: background 0.3s ease;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    margin-top: -6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+input[type=range]:active::-webkit-slider-thumb {
+    transform: scale(1.3) !important;
+}
+
+.play-button,
+.premium-action-btn,
+.custom-select-options,
+.download-trigger-btn,
+.player-btn {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.play-button:hover,
+.premium-action-btn:hover,
+.download-trigger-btn:hover,
+.player-btn:hover {
+    transform: scale(1.05) !important;
+}
+
+.play-button:active,
+.premium-action-btn:active,
+.download-trigger-btn:active,
+.player-btn:active {
+    transform: scale(0.95) !important;
+}
+
+/* Ayah Mark Button */
+.ayah-mark-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    line-height: 1;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.ayah-mark-btn:hover {
+    opacity: 1;
+    color: var(--accent-color);
+    transform: scale(1.15);
+}
+
+.ayah-mark-btn.active {
+    opacity: 1;
+    color: #ff9800;
+}
+
+/* Position Adjustments */
+.download-dropdown-content {
+    bottom: 100% !important;
+    margin-bottom: 15px !important;
+    animation: fadeInSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: none;
+}
+
+.download-dropdown-content.show {
+    display: flex !important;
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fix Ayah Redundant Download */
+.content-view-container #download-ayah-btn,
+.single-ayah-tafsir-container #download-ayah-btn {
+    display: none !important;
+}
+
+/* Surah Card Controls - Mobile Only */
+.surah-card-controls {
+    display: none;
+    /* Hidden on desktop */
+    gap: 8px;
+    align-items: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+}
+
+@media (max-width: 768px) {
+    .surah-card-controls {
+        display: flex;
+    }
+}
+
+.surah-card-play-btn,
+.surah-card-dl-btn,
+.surah-fav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--text-color);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.surah-card-play-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.surah-card-dl-btn:hover {
+    background: #28a745;
+    color: white;
+    transform: scale(1.1);
+}
+
+.surah-fav-btn:hover {
+    background: #ff4081 !important;
+    color: white !important;
+    transform: scale(1.1);
+}
+
+.surah-card-play-btn i,
+.surah-card-dl-btn i,
+.surah-fav-btn i {
+    font-size: 14px;
+}
+
+/* Theme depth for card icons */
+body.light-theme .surah-card-play-btn,
+body.light-theme .surah-card-dl-btn,
+body.light-theme .surah-fav-btn {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.sepia-light-theme .surah-card-play-btn,
+body.sepia-light-theme .surah-card-dl-btn,
+body.sepia-light-theme .surah-fav-btn {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile: Icon-only settings and download buttons */
+@media (max-width: 768px) {
+    #open-settings-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        font-size: 18px;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #open-settings-btn span,
+    #main-play-btn span,
+    #download-surah-btn span {
+        display: none;
+    }
+
+    #main-play-btn,
+    #download-surah-btn {
+        width: 44px;
+        height: 44px;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        min-width: unset;
+    }
+
+    .controls-container {
+        gap: 8px;
+        align-items: center;
+    }
+
+    /* Light theme adjustments */
+    body.light-theme #open-settings-btn {
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    body.sepia-light-theme #open-settings-btn {
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* Player download-trigger-btn styling */
+#download-trigger-btn {
+    background: none;
+    border: none;
+    color: var(--text-color, #e0e0e0);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#download-trigger-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.15);
+    color: #28a745;
+}
+
+#download-trigger-btn:active {
+    transform: scale(0.9);
+}
+
+/* Controls container: all 3 buttons in a row */
+.controls-container {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
